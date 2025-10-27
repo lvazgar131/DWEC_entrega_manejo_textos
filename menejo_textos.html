@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manejo de textos</title>
+</head>
+<body>
+    <h1>Ejercicios de manejo de textos en JS, Lucas Vázquez García</h1>
+    <h2>Ejercicio 1</h2>
+    <p id="ejercicio1"></p>
+    <script>
+        let texto = "Este es el texto a invertir.";
+        let cadena_i = "";
+        function invertir_cadena (cadena) {
+            for (let i = cadena.length -1; i >= 0; i--) {
+                cadena_i += cadena[i]
+            };
+            return cadena_i;
+        };
+        document.getElementById("ejercicio1").innerHTML = invertir_cadena(texto);
+    </script>
+
+    <h2>Ejercicio 2</h2>
+    <p id="ejercicio2"></p>
+    <script>
+        let palabra = "palabra"
+        contador_letra = 0
+        function contar_letra (letra,cadena) {
+            for (let i = 0; i < cadena.length;i++) {
+                if (letra == cadena[i]) {
+                    contador_letra += 1;
+                };
+            };
+            document.getElementById("ejercicio2").innerHTML = "La letra " + letra + " aparece " + contador_letra + " veces.";
+        };
+        contar_letra("a",palabra);
+    </script>
+
+    <h2>Ejercicio 3</h2>
+    <p id="ejercicio3"></p>
+    <script>
+        let texto_palindromo = "Somos o no somos";
+        let cadena_invertida = "";
+        function es_palindromo (cadena) {
+            for (let i = cadena.length -1; i >= 0; i--){
+                cadena_invertida += cadena[i]
+            };
+            if (cadena.toLowerCase().replaceAll(" ","") == cadena_invertida.toLowerCase().replaceAll(" ", "")) {
+                return "Su cadena es palíndroma.";
+            }
+            else {
+                return "Su cadena no es palíndroma.";
+            };
+        };
+
+        document.getElementById("ejercicio3").innerHTML = es_palindromo(texto_palindromo);
+    </script>
+
+    <h2>Ejercicio 4</h2>
+    <p id="ejercicio4"></p>
+    <script>
+        let texto_vocales = "Hola mundo";
+        function contar_vocales (texto_v) {
+            let vocales = "aeiou";
+            let contador_vocales = 0;
+            for (palabra of texto_v) {
+                for (vocal of vocales) {
+                    if (vocal == palabra.toLowerCase()) {
+                        contador_vocales += 1;
+                    };
+                };
+            };
+            document.getElementById("ejercicio4").innerHTML = "Su texto tiene: " + contador_vocales + " vocales.";
+        }
+
+        contar_vocales(texto_vocales);
+    </script>
+
+    <h2>Ejercicio 5</h2>
+    <p id="ejercicio5"></p>
+    <script>
+        let cadena_reemplazable = "Hola mundo"
+        function reemplazar_letra (cadena) {
+            cadena = cadena.replaceAll("mundo","Daniela")
+            return cadena;
+        };
+        document.getElementById("ejercicio5").innerHTML = reemplazar_letra(cadena_reemplazable);
+    </script>
+
+    <h2>Ejercicio 6</h2>
+    <p id="ejercicio6"></p>
+    <script>
+        let cadena_mayus = "hola a todos";
+        function primera_mayus (cadena) {
+            lista_cadena = cadena.split(" ");
+            let cadena_mayuscula = "";
+            for(let palabra of lista_cadena) {
+                palabra = palabra[0].toUpperCase() + palabra.slice(1);
+                cadena_mayuscula += palabra + " ";
+            };
+            return cadena_mayuscula
+        };
+
+        document.getElementById("ejercicio6").innerHTML = primera_mayus(cadena_mayus);
+    </script>
+
+    <h2>Ejercicio 7 </h2>
+    <p id="ejercicio7"></p>
+    <script>
+        let texto_c = "Hola a todos";
+        function contado_letras (cadena,letra) {
+            let contador_letras = 0;
+            for (let i = 0; i < cadena.length; i++) {
+                if (cadena.charAt(i).toLowerCase() == letra) {
+                    contador_letras += 1
+                }
+            }
+            return "La letra " + letra + " aparece " +  contador_letras + " vez/veces."
+        }
+        document.getElementById("ejercicio7").innerHTML = contado_letras (texto_c,"a")
+    </script>
+</body>
+</html>
